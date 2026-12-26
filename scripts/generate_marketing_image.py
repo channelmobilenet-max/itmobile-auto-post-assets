@@ -90,7 +90,7 @@ for line in post["lines"]:
     y += 55
 
 draw.line((90, 515, 1110, 515), fill=(255, 255, 255, 90), width=2)
-draw.text((90, 540), "Messenger မှာ ဆက်သွယ်မေးမြန်းနိုင်ပါတယ်",
+draw.text((90, 540), "အသေးစိတ်ကို စာတိုပေးပို့၍ မေးမြန်းနိုင်ပါတယ်။",
           font=mm_font(20), fill="white", language="my")
 draw.text((1110, 540), "09691172819", font=en_font(21),
           fill="white", anchor="ra")
