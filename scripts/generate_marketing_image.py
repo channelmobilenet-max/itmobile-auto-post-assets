@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 from pathlib import Path
 import html
@@ -7,6 +6,8 @@ import cairosvg
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "auto-post-latest.png"
 
+# Burmese copy is written and reviewed manually; do not generate Burmese
+# wording automatically because spelling accuracy is more important than variety.
 campaigns = [
     {
         "tag": "PHONE CARE TIPS",
@@ -40,11 +41,11 @@ campaigns = [
 day = datetime.now(timezone.utc).timetuple().tm_yday
 post = campaigns[(day // 2) % len(campaigns)]
 
-def esc(text):
-    return html.escape(text, quote=True)
+def esc(value):
+    return html.escape(value, quote=True)
 
 body = "".join(
-    f'<text x="90" y="{345 + i*55}" class="body">{esc(line)}</text>'
+    f'<text x="90" y="{345 + i*55}" class="burmese-body">{esc(line)}</text>'
     for i, line in enumerate(post["lines"])
 )
 
@@ -61,38 +62,23 @@ svg = f"""
 <circle cx="1050" cy="120" r="220" fill="#ffffff" opacity=".06"/>
 <circle cx="1100" cy="580" r="250" fill="#20d5ff" opacity=".08"/>
 <rect x="65" y="55" width="12" height="520" rx="6" fill="#ffca55"/>
-<text x="105" y="110" class="tag">{esc(post["tag"])}</text>
+<text x="105" y="110" class="tag"> {esc(post["tag"])} </text>
 <text x="105" y="205" class="brand">I T MOBILE</text>
-<text x="105" y="280" class="title">{esc(post["title"])}</text>
+<text x="105" y="280" class="burmese-title">{esc(post["title"])}</text>
 {body}
 <line x1="90" y1="515" x2="1110" y2="515"
       stroke="#ffffff" opacity=".3"/>
-<text x="90" y="565" class="footer-mm">
-Messenger မှာ ဆက်သွယ်မေးမြန်းနိုင်ပါတယ်
-</text>
-
-<text x="1110" y="565"
-      text-anchor="end" class="footer-en">
-09691172819
-</text>
+<text x="90" y="565" class="burmese-footer">Messenger မှာ ဆက်သွယ်မေးမြန်းနိုင်ပါတယ်</text>
+<text x="1110" y="565" text-anchor="end" class="english-footer">09691172819</text>
 <style>
 text {{ font-family: "DejaVu Sans", sans-serif; }}
-
-.tag, .brand {{
-  font-family: "DejaVu Sans", sans-serif;
-}}
-
-.title, .body, .footer {{
-  font-family: "Myanmar Black", sans-serif;
-}}
-
 .tag {{ font-size: 23px; fill: #65e5ff; font-weight: bold; }}
 .brand {{ font-size: 54px; fill: white; font-weight: bold; }}
-.title {{ font-size: 43px; fill: #ffca55; font-weight: bold; }}
-.body {{ font-size: 29px; fill: white; }}
-.footer {{ font-size: 19px; fill: white; }}
-.footer-mm {{ font-size: 23px; fill: white; }}
-.footer-en {{ font-size: 21px; fill: white; }}
+/* Every Myanmar string explicitly uses the installed Myanmar font. */
+.burmese-title {{ font-family: "Myanmar Black"; font-size: 43px; fill: #ffca55; }}
+.burmese-body {{ font-family: "Myanmar Black"; font-size: 29px; fill: white; }}
+.burmese-footer {{ font-family: "Myanmar Black"; font-size: 20px; fill: white; }}
+.english-footer {{ font-size: 21px; fill: white; }}
 </style>
 </svg>
 """
