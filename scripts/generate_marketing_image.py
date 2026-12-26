@@ -91,6 +91,8 @@ text {{ font-family: "DejaVu Sans", sans-serif; }}
 .title {{ font-size: 43px; fill: #ffca55; font-weight: bold; }}
 .body {{ font-size: 29px; fill: white; }}
 .footer {{ font-size: 19px; fill: white; }}
+.footer-mm {{ font-family: "Myanmar Black", sans-serif; }}
+.footer-en {{ font-family: "DejaVu Sans", sans-serif; }}
 </style>
 </svg>
 """
