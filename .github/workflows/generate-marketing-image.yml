@@ -21,14 +21,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Myanmar font and text-shaping libraries
+      - name: Install Myanmar font and shaping libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y libharfbuzz-dev libfribidi-dev libraqm-dev
-          sudo mkdir -p /usr/local/share/fonts/truetype/itmobile
-          sudo cp "MyanmarBlack (1).ttf" /usr/local/share/fonts/truetype/itmobile/MyanmarBlack.ttf
+          sudo apt-get install -y fonts-noto-core libharfbuzz-dev libfribidi-dev libraqm-dev
           sudo fc-cache -f
-          fc-match "Myanmar Black"
+          fc-match "Noto Sans Myanmar"
 
       - name: Install dependencies
         run: |
@@ -49,6 +47,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add auto-post-latest.png
           if ! git diff --cached --quiet; then
-            git commit -m "Generate I T Mobile marketing image"
+            git commit -m "Render Burmese text with Noto Sans Myanmar"
             git push
           fi
