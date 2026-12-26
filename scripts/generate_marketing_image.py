@@ -67,10 +67,12 @@ svg = f"""
 {body}
 <line x1="90" y1="515" x2="1110" y2="515"
       stroke="#ffffff" opacity=".3"/>
-<text x="90" y="565" class="footer">
+<text x="90" y="565" class="footer-mm">
 Messenger မှာ ဆက်သွယ်မေးမြန်းနိုင်ပါတယ်
 </text>
-<text x="1110" y="565" text-anchor="end" class="footer">
+
+<text x="1110" y="565"
+      text-anchor="end" class="footer-en">
 09691172819
 </text>
 <style>
