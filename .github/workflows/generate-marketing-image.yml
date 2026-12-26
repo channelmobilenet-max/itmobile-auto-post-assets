@@ -26,9 +26,9 @@ jobs:
       - name: Install Myanmar fonts
         run: |
           sudo mkdir -p /usr/local/share/fonts/truetype/itmobile
-              sudo cp Burma025-Bold.ttf /usr/local/share/fonts/truetype/itmobile/
-              sudo fc-cache -f
-              fc-list | grep -i Burma
+          sudo cp "MyanmarBlack (1).ttf" /usr/local/share/fonts/truetype/itmobile/MyanmarBlack.ttf
+          sudo fc-cache -f
+          fc-match "Myanmar Black"
 
 
       - name: Install dependencies
