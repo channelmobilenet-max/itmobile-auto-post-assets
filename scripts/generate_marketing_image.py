@@ -74,10 +74,15 @@ Messenger မှာ ဆက်သွယ်မေးမြန်းနိုင်
 09691172819
 </text>
 <style>
-text {{ font-family: "Myanmar Black", "Noto Sans Myanmar", sans-serif; }}
-.tag {{ font-size: 23px; fill: #65e5ff; font-weight: bold; }}
-.brand {{ font-size: 54px; fill: white; font-weight: bold; }}
-.title {{ font-size: 43px; fill: #ffca55; font-weight: bold; }}
+text { font-family: "DejaVu Sans", sans-serif; }
+
+.tag, .brand {
+  font-family: "DejaVu Sans", sans-serif;
+}
+
+.title, .body, .footer {
+  font-family: "Myanmar Black", sans-serif;
+}
 .body {{ font-size: 29px; fill: white; }}
 .footer {{ font-size: 19px; fill: white; }}
 </style>
