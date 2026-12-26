@@ -74,9 +74,7 @@ Messenger မှာ ဆက်သွယ်မေးမြန်းနိုင်
 09691172819
 </text>
 <style>
-text {
-  font-family: "Burma- 025", "Noto Sans Myanmar", sans-serif;
-}
+text {{ font-family: "Burma-025", "Noto Sans Myanmar", sans-serif; }}
 .tag {{ font-size: 23px; fill: #65e5ff; font-weight: bold; }}
 .brand {{ font-size: 54px; fill: white; font-weight: bold; }}
 .title {{ font-size: 43px; fill: #ffca55; font-weight: bold; }}
